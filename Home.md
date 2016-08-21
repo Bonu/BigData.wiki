@@ -10,9 +10,17 @@ In functional programming, fold (also termed reduce, accumulate, aggregate, comp
 
 Folds are in a sense dual to unfolds, which take a seed value and apply a function corecursively to decide how to progressively construct a corecursive data structure, whereas a fold recursively breaks that structure down, replacing it with the results of applying a combining function at each node on its terminal values and the recursive results (catamorphism, versus anamorphism of unfolds).
 
+
 ```
 There are 3 types of implementation
  Linear folds
  Tree-like folds
  Folds for non-empty lists
 ```
+
+There are 3 components in Map Fold algorithms:
+
+1. Initial Value
+2. Map - f(x)
+3. Fold - g(x)
+
