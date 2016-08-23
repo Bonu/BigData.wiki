@@ -24,6 +24,116 @@ There are 3 components in Map Fold algorithms:
 2. Map - f(x)
 3. Fold - g(x)
 
+```
+package Solution;
+
+import java.util.HashMap;
+
+public class MapFold {
+ 
+	/*public static int f(int x){
+		return (x % 2 == 0) ? 1 : -1;
+	}
+	
+	public static int g(int x, int y){
+		return x + y;
+	}*/
+
+	static HashMap<Integer,Integer> fibonacciList=new HashMap<Integer,Integer>();
+
+	public static int f(int d)
+	{
+		
+		fibonacciList.put(0, 0);
+		fibonacciList.put(1, 1);
+		int result1=0;
+		int result2=0;
+
+		if(d>=0)
+		{
+			 if (d == 0) return 0;
+		     if (d <= 2) return 1;
+		     if(fibonacciList.get(d)!=null)
+		     {
+		    	 return fibonacciList.get(d);
+		   	 }
+		     else
+		     {
+			      if(fibonacciList.get(d-1)!=null)
+			      {
+			    	 result1 = fibonacciList.get(d-1);
+			      }
+			      else
+			      {
+			    	 result1 =f(d-1);
+			    	 fibonacciList.put(d-1, result1);
+			      }
+			      if(fibonacciList.get(d-2)!=null)
+			      {
+			    	 result2 = fibonacciList.get(d-2);
+			    	
+			      }
+			      else
+			      {
+			    	 result2 =f(d-2);
+			    	 fibonacciList.put(d-2, result2);
+			      }
+			     return result1 + result2;
+				}
+		  }
+		else
+			return 0;
+	}
+	
+	//public static int f(int x){
+		
+	//	   return x  >  0 ?  x * f(x-1) : 1;   
+	//}
+	
+	public static int g(int x, int factorialValue){
+		
+	      int factorialSum=0;
+	      factorialSum += factorialValue;
+          return factorialSum;
+	}
+	
+	
+	
+	public static int isPrime(int n) {
+		if (n < 2) return 0;
+		for (int i = 2; i <= n / 2; i++) {
+			if (n % i == 0) return 0;
+		}
+		return 1;
+	}	
+	
+		
+	public static void main(String[] args) {
+		int[] a = {1, 2, 3, 4 , 5 , 6, 7, 8, 9, 10};
+		int[] b = new int[a.length];
+		int[] c = new int[a.length];
+		
+		for (int i = 0; i < a.length; i++){
+			b[i] = f(a[i]);
+		}
+		
+		int x = 0;
+		for (int i = 0; i < a.length; i++){
+			x = g(x, b[i]);
+			c[i] = x;
+		}
+		for (int i = 0; i < a.length; i++)
+			System.out.print("\t"+ a[i] + " ");
+		System.out.println();
+		for (int i = 0; i < a.length; i++)
+			System.out.print("\t"+ b[i] + " ");
+		System.out.println();
+		for (int i = 0; i < a.length; i++)
+			System.out.print("\t"+ c[i] + " ");
+		System.out.println();		
+	}
+}
+```
 
 #### References:
 
