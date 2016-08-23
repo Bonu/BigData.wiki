@@ -11,6 +11,12 @@ In functional programming, fold (also termed reduce, accumulate, aggregate, comp
 Folds are in a sense dual to unfolds, which take a seed value and apply a function corecursively to decide how to progressively construct a corecursive data structure, whereas a fold recursively breaks that structure down, replacing it with the results of applying a combining function at each node on its terminal values and the recursive results (catamorphism, versus anamorphism of unfolds).
 
 
+
+Fold is used when you want to compute a single scalar value from a list. It takes a list of items, and a function that combines pairs of items into one. For example, if you had a list of integers, and you wanted to compute the sum, you could call fold with + as the argument. If you wanted the product, you could instead pass *. Another example would be concatenating a list of strings into one.
+The difference between the foldl and foldr functions is the order of operations. If you have the list [1,2,3,4,5], and you fold it using subtraction, a left fold would give you ((((1-2)-3)-4)-5)=- while a right fold would give you (1-(2-(3-(4-5)))).
+If the operation is associative, it does not matter which you use. Left fold is tail-recursive, so if you have the choice you probably want to use a left fold.
+
+
 ```
 There are 3 types of implementation
  Linear folds
