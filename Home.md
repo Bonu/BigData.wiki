@@ -30,20 +30,9 @@ package Solution;
 import java.util.HashMap;
 
 public class MapFold {
- 
-	/*public static int f(int x){
-		return (x % 2 == 0) ? 1 : -1;
-	}
-	
-	public static int g(int x, int y){
-		return x + y;
-	}*/
-
 	static HashMap<Integer,Integer> fibonacciList=new HashMap<Integer,Integer>();
-
 	public static int f(int d)
 	{
-		
 		fibonacciList.put(0, 0);
 		fibonacciList.put(1, 1);
 		int result1=0;
@@ -51,7 +40,7 @@ public class MapFold {
 
 		if(d>=0)
 		{
-			 if (d == 0) return 0;
+	             if (d == 0) return 0;
 		     if (d <= 2) return 1;
 		     if(fibonacciList.get(d)!=null)
 		     {
